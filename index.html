@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מיזם המיליון - תהילים</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700&family=Frank+Ruhl+Libre:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1a3a5f;
+            --gold: #c5a059;
+            --success-green: #27ae60;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .main-card {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 30px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Frank Ruhl Libre', serif;
+            color: var(--primary-blue);
+            font-size: 3.5em;
+            margin: 0;
+        }
+
+        .sub-header {
+            font-size: 1.3em;
+            color: #444;
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+
+        .dedication-box {
+            background: #fff9eb;
+            border: 2px dashed var(--gold);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 25px 0;
+        }
+
+        .dedication-name {
+            font-size: 1.8em;
+            font-weight: 800;
+            color: #b03a2e;
+            display: block;
+        }
+
+        .tehillim-scroll {
+            font-family: 'Frank Ruhl Libre', serif;
+            font-size: 1.7em;
+            line-height: 1.6;
+            padding: 25px;
+            background: #fdfdfd;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid #eee;
+        }
+
+        .counter-box {
+            background: var(--primary-blue);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+
+        .counter-num {
+            font-size: 4em;
+            font-weight: 800;
+            display: block;
+            color: var(--gold);
+            transition: transform 0.2s;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin: 12px 0;
+            font-size: 1.4em;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-main {
+            background: var(--success-green);
+            color: white;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .btn-main:hover {
+            transform: translateY(-2px);
+            background: #219150;
+        }
+
+        /* הודעה אלגנטית */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 10px;
+            padding: 16px;
+            position: fixed;
+            z-index: 100;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 1.1em;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+
+        .mail-link {
+            display: block;
+            background: white;
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 700;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <h1>מיזם המיליון!</h1>
+    <div class="sub-header">
+        בסיעתא דשמיא נגיע ליעד של מיליון פרקי תהילים!<br>
+        <b>בהשקעה של רגע אחד נגיע ליעד!</b>
+    </div>
+
+    <div class="dedication-box">
+        לשמירה ולרפואת כל עם ישראל ובפרט:
+        <span class="dedication-name">ישראל מאיר בן יעל שרה</span>
+    </div>
+
+    <div class="tehillim-scroll">
+        <strong>שיר למעלות</strong><br>
+        אֶשָּׂא עֵינַי אֶל הֶהָרִים מֵאַיִן יָבֹא עֶזְרִי. עֶזְרִי מֵעִם ה' עֹשֵׂה שָׁמַיִם וָאָרֶץ. אַל יִתֵּן לַמּוֹט רַגְלֶךָ אַל יָנוּם שֹׁמְרֶךָ. הִנֵּה לֹא יָנוּם וְלֹא יִישָׁן שׁוֹמֵר יִשְׂרָאֵל. ה' שֹׁמְרֶךָ ה' צִלְּךָ עַל יַד יְמִינֶךָ. יוֹמָם הַשֶּׁמֶשׁ לֹא יַכֶּכָּה וְיָרֵחַ בַּלָּיְלָה. ה' יִשְׁמָרְךָ מִכָּל רָע יִשְׁמֹר אֶת נַפְשֶׁךָ. ה' יִשְׁמָר צֵאתְךָ וּבוֹאֶךָ מֵעַתָּה וְעַד עוֹלָם.
+    </div>
+
+    <div class="counter-box">
+        <span class="counter-num" id="displayNum">0</span>
+        <span>פרקי תהילים שנאמרו עד כה</span>
+    </div>
+
+    <button id="actionBtn" class="btn btn-main" onclick="handleButtonClick()">קראתי את הפרק - הוסף למניין</button>
+    
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=0556798858b@gmail.com&su=מיזם המיליון" 
+       target="_blank" 
+       class="mail-link">
+        לתגובות, הקדשת שמות לתפילה ועוד - לחצו כאן
+    </a>
+</div>
+
+<div id="toast">תודה רבה! מעוניין לקרוא שוב?</div>
+
+<script>
+    let count = parseInt(localStorage.getItem('millionCountV5')) || 0;
+    const display = document.getElementById('displayNum');
+    const actionBtn = document.getElementById('actionBtn');
+    const toast = document.getElementById('toast');
+
+    display.innerText = count.toLocaleString();
+
+    function handleButtonClick() {
+        // עדכון המונה
+        count++;
+        display.innerText = count.toLocaleString();
+        localStorage.setItem('millionCountV5', count);
+
+        // אנימציה למספר
+        display.style.transform = "scale(1.2)";
+        setTimeout(() => { display.style.transform = "scale(1)"; }, 150);
+
+        // שינוי טקסט הכפתור
+        actionBtn.innerText = "קראתי עוד!";
+        
+        // הצגת הודעה אלגנטית (Toast)
+        showToast();
+    }
+
+    function showToast() {
+        toast.className = "show";
+        setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+    }
+</script>
+
+</body>
+</html>
